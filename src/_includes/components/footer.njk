@@ -1,0 +1,62 @@
+{% set footerNav = [
+  { url: "/", label: "Главная" },
+  { url: "/features/", label: "Возможности" },
+  { url: "/security/", label: "Безопасность" },
+  { url: "/roadmap/", label: "Дорожная карта" },
+  { url: "/docs/", label: "Документация" },
+  { url: "/contacts/", label: "Контакты" }
+] %}
+
+<footer class="lg-footer" role="contentinfo">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="lg-brand mb-3" href="/">
+          <img class="lg-brand-logo" src="/assets/img/logo.svg" alt="Ладограф" width="216" height="44" loading="lazy">
+        </a>
+        <p class="mt-3 mb-3">{{ site.description }}</p>
+        <p class="small mb-0">
+          Официальные домены:
+          <a href="https://ladograf.ru" rel="noopener">ladograf.ru</a>
+          ·
+          <a href="https://ладограф.рф" rel="noopener">ладограф.рф</a>
+        </p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h2 class="lg-footer-title">Разделы</h2>
+        <ul class="lg-footer-links list-unstyled">
+          {% for item in footerNav %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h2 class="lg-footer-title">Открытый код</h2>
+        <ul class="lg-footer-links list-unstyled">
+          <li><a href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">Ядро platform-core</a></li>
+          <li><a href="{{ site.github.skills }}" target="_blank" rel="noopener noreferrer">Профессиональные навыки</a></li>
+          <li><a href="{{ site.github.providersDocs }}" target="_blank" rel="noopener noreferrer">Документация провайдеров</a></li>
+          <li><a href="{{ site.github.website }}" target="_blank" rel="noopener noreferrer">Исходники сайта</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h2 class="lg-footer-title">Правовая информация</h2>
+        <ul class="lg-footer-links list-unstyled">
+          <li><a href="/privacy/">Политика конфиденциальности</a></li>
+          <li><a href="/terms/">Пользовательское соглашение</a></li>
+          <li><a href="/contacts/">Связаться с нами</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+      <p class="mb-0">© <span data-current-year>2026</span> {{ site.name }} ({{ site.nameLatin }}). Открытое ядро распространяется по лицензии MIT.</p>
+      <p class="mb-0">Сделано в России · Без обязательной подписки на платформу</p>
+    </div>
+  </div>
+</footer>

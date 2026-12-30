@@ -1,0 +1,89 @@
+{% set navItems = [
+  { url: "/", label: "Главная" },
+  { url: "/features/", label: "Возможности" },
+  { url: "/security/", label: "Безопасность" },
+  { url: "/roadmap/", label: "Дорожная карта" },
+  { url: "/docs/", label: "Документация" },
+  { url: "/contacts/", label: "Контакты" }
+] %}
+
+<header class="lg-navbar sticky-top" role="banner">
+  <nav class="navbar navbar-expand-lg py-2" aria-label="Основная навигация">
+    <div class="container flex-wrap">
+      <a class="navbar-brand lg-brand p-0 m-0 me-auto me-lg-3" href="/">
+        <img class="lg-brand-logo" src="/assets/img/logo.svg" alt="Ладограф — на главную" width="216" height="44">
+      </a>
+
+      <div class="lg-nav-actions d-flex align-items-center gap-2 order-lg-3">
+        <button
+          type="button"
+          class="btn btn-outline-soft lg-search-trigger"
+          data-open-search
+          aria-label="Открыть поиск по сайту"
+        >
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline ms-1">Поиск</span>
+        </button>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#primaryNav"
+          aria-controls="primaryNav"
+          aria-expanded="false"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse lg-nav-collapse order-lg-2" id="primaryNav">
+        <ul class="navbar-nav mx-lg-auto align-items-lg-center gap-lg-1 my-3 my-lg-0">
+          {% for item in navItems %}
+          <li class="nav-item">
+            <a
+              class="nav-link px-lg-2{% if page.url == item.url %} active{% endif %}"
+              href="{{ item.url }}"
+              {% if page.url == item.url %}aria-current="page"{% endif %}
+            >{{ item.label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="modal fade lg-search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-2">
+        <h2 class="modal-title fs-5 fw-bold" id="searchModalTitle">Поиск по сайту</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть поиск"></button>
+      </div>
+      <div class="modal-body pt-1">
+        <form id="searchModalForm" class="lg-search-form" role="search" autocomplete="off">
+          <label class="visually-hidden" for="searchModalInput">Поисковый запрос</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-body border-end-0" aria-hidden="true">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="search"
+              class="form-control border-start-0"
+              id="searchModalInput"
+              name="q"
+              placeholder="Например: безопасность, 152-ФЗ, документация…"
+              aria-describedby="searchModalResultsInfo"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button class="btn btn-brand px-3" type="submit">Найти</button>
+          </div>
+        </form>
+        <p class="form-text mt-2 mb-0" id="searchModalResultsInfo" aria-live="polite">Введите запрос — поиск работает по материалам сайта.</p>
+        <div class="mt-3" id="searchModalResults" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>

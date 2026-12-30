@@ -1,0 +1,110 @@
+{% set metaTitle = seoTitle or title or site.name %}
+{% set fullTitle = metaTitle %}
+{% if metaTitle != site.name and page.url != "/" %}
+  {% set fullTitle = metaTitle + " — " + site.name %}
+{% endif %}
+{% set metaDescription = description or site.description %}
+{% set canonicalUrl = site.url + page.url %}
+{% set ogImage = site.url + (image or "/assets/img/og-cover.png") %}
+<!DOCTYPE html>
+<html lang="{{ site.lang or 'ru' }}" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ metaDescription }}">
+  {% if noindex %}
+  <meta name="robots" content="noindex, follow">
+  {% else %}
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  {% endif %}
+
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="color-scheme" content="light">
+
+  {# Open Graph и Twitter Card #}
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ site.locale or 'ru_RU' }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ metaDescription }}">
+  {% if not noindex %}
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  {% endif %}
+  <meta property="og:image" content="{{ ogImage }}">
+  <meta property="og:image:alt" content="{{ imageAlt or site.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ fullTitle }}">
+  <meta name="twitter:description" content="{{ metaDescription }}">
+  <meta name="twitter:image" content="{{ ogImage }}">
+
+  {# Иконки #}
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+
+  {# Локальные шрифты: предзагружаем основные начертания Inter #}
+  <link rel="preload" href="/assets/vendor/fonts/inter/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/vendor/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  {# Локальные стили: без внешних CDN #}
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/aos/aos.css">
+  <link rel="stylesheet" href="/assets/vendor/glightbox/glightbox.min.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <noscript>
+    <style>[data-aos]{opacity:1!important;transform:none!important}</style>
+  </noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{ site.url }}/#organization",
+        "name": {{ site.name | dump | safe }},
+        "url": {{ site.url | dump | safe }},
+        "logo": {{ (site.url + "/assets/img/logo.svg") | dump | safe }},
+        "sameAs": [
+          {{ site.github.org | dump | safe }},
+          {{ site.github.core | dump | safe }}
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": {{ site.url | dump | safe }},
+        "name": {{ site.name | dump | safe }},
+        "description": {{ site.description | dump | safe }},
+        "inLanguage": "ru-RU",
+        "publisher": { "@id": "{{ site.url }}/#organization" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="{{ bodyClass or '' }}">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  {% include "components/header.njk" %}
+
+  <main id="main-content" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+  {% include "components/footer.njk" %}
+
+  {# Локальные скрипты #}
+  <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="/assets/vendor/aos/aos.js"></script>
+  <script defer src="/assets/vendor/glightbox/glightbox.min.js"></script>
+  <script defer src="/assets/vendor/lunr/lunr.min.js"></script>
+  <script defer src="/assets/vendor/lunr/lunr.stemmer.support.js"></script>
+  <script defer src="/assets/vendor/lunr/lunr.ru.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/search.js"></script>
+  <script defer src="/assets/js/pii-demo.js"></script>
+</body>
+</html>

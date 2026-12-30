@@ -1,0 +1,18 @@
+{
+  "url": "https://ladograf.ru",
+  "name": "Ладограф",
+  "nameLatin": "Ladograf",
+  "shortName": "Ладограф",
+  "domain": "ladograf.ru",
+  "altDomain": "ладограф.рф",
+  "description": "Ладограф — открытая российская десктопная платформа и ИИ-рабочее пространство для документов, файлов и рабочих задач с локальной защитой персональных данных.",
+  "locale": "ru_RU",
+  "lang": "ru",
+  "github": {
+    "org": "https://github.com/ladograf",
+    "core": "https://github.com/ladograf/platform-core",
+    "website": "https://github.com/ladograf/website",
+    "skills": "https://github.com/ladograf/skills-pro",
+    "providersDocs": "https://github.com/ladograf/platform-core/blob/main/docs/providers.md"
+  }
+}

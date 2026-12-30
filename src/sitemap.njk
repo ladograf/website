@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.searchablePages %}
+{%- if not item.data.excludeFromSitemap %}
+  <url>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    <lastmod>{{ (item.data.updated or item.date) | dateToIso }}</lastmod>
+    <changefreq>{{ item.data.changefreq or "monthly" }}</changefreq>
+    <priority>{{ item.data.priority or ("1.0" if item.url == "/" else "0.8") }}</priority>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

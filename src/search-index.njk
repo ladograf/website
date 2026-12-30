@@ -1,0 +1,19 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+{%- set searchPages = collections.searchablePages -%}
+{
+  "documents": [
+  {%- for item in searchPages %}
+    {
+      "id": {{ item.url | dump | safe }},
+      "title": {{ (item.data.title or item.fileSlug) | dump | safe }},
+      "description": {{ (item.data.description or item.data.excerpt or "") | dump | safe }},
+      "content": {{ (item.templateContent or "") | striptags | truncate(4000, true, "…") | dump | safe }},
+      "keywords": {{ (item.data.keywords or []) | dump | safe }},
+      "url": {{ item.url | dump | safe }}
+    }{% if not loop.last %},{% endif %}
+  {%- endfor %}
+  ]
+}

@@ -11,6 +11,7 @@ export default function (eleventyConfig) {
     ["src/assets/css", "assets/css"],
     ["src/assets/js", "assets/js"],
     ["src/assets/img", "assets/img"],
+    ["src/assets/fonts", "assets/fonts"],
     ["src/static", "."],
   ];
 

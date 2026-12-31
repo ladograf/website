@@ -17,6 +17,7 @@
 - **AOS** — анимации появления (отключаются при `prefers-reduced-motion`)
 - **GLightbox** — просмотр схем и иллюстраций
 - **Inter** и **JetBrains Mono** — локальные шрифты через `@fontsource`
+- **Pochaevsk** и **Triodion** — локальные акцентные шрифты для буквиц и специальных вставок (SIL OFL 1.1, без Google CDN)
 
 ## Быстрый старт
 
@@ -82,7 +83,7 @@ website/
 ## Особенности реализации
 
 - **Без внешних CDN.** Bootstrap, иконки, AOS, GLightbox, Lunr и шрифты копируются из `node_modules` в `assets/vendor/`.
-- **Шрифты без лишнего веса.** Копируются только используемые начертания Inter (400–800) и JetBrains Mono (400, 500) для Latin и Cyrillic, а также лицензии OFL.
+- **Шрифты без лишнего веса.** Копируются только используемые начертания Inter (400–800) и JetBrains Mono (400, 500) для Latin и Cyrillic, а также лицензии OFL. Акцентные Pochaevsk (основной) и Triodion (запасной) лежат в `src/assets/fonts/` вместе с `OFL.txt` и подключены через `@font-face`; Google Fonts/CDN не используются.
 - **Поиск.** `search-index.json` генерируется из страниц `src/pages/*.njk`; клиент строит индекс Lunr с русским стеммером. Поиск загружается лениво при открытии модального окна.
 - **Демо санитайзера.** Три сценария на главной странице, только вымышленные данные, безопасное построение DOM, поддержка клавиатуры и `aria-live`.
 - **SEO.** Уникальные `title`/`description`, canonical, Open Graph, Twitter Card, JSON-LD, `sitemap.xml`, `robots.txt`, `site.webmanifest`, страница 404.

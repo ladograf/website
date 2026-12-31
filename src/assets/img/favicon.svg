@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="lgFavTitle">
-  <title id="lgFavTitle">Ладограф</title>
-  <rect width="32" height="32" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
-  <!-- Связи графа (буква Л) -->
-  <path d="M8.5 24 L15 8.5 L17 8.5 L23.5 24" fill="none" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="11.5" y1="18" x2="20.5" y2="18" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-  <!-- Узлы графа -->
-  <circle cx="8.5" cy="24" r="2.4" fill="#F8FAFC"/>
-  <circle cx="23.5" cy="24" r="2.4" fill="#F8FAFC"/>
-  <circle cx="16" cy="8.5" r="3" fill="#1D4ED8" stroke="#38BDF8" stroke-width="1.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="t">
+<title id="t">Ладограф</title>
+<style>@media (prefers-color-scheme:dark){.pl{fill:#1E293B}.gl{stroke:#F1F5F9}}</style>
+<rect class="pl" x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0F172A"/>
+<path class="gl" d="M9.5 23.5 C12.6 23.5 13.9 16.8 14.6 8.8 L21.3 8.8 L21.3 23.5" fill="none" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

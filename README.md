@@ -17,7 +17,7 @@
 - **AOS** — анимации появления (отключаются при `prefers-reduced-motion`)
 - **GLightbox** — просмотр схем и иллюстраций
 - **Inter** и **JetBrains Mono** — локальные шрифты через `@fontsource`
-- **Pochaevsk** и **Triodion** — локальные акцентные шрифты для буквиц и специальных вставок (SIL OFL 1.1, без Google CDN)
+- **Pochaevsk** и **Triodion** — локальные акцентные шрифты для буквиц и логотипа (SIL OFL 1.1, без Google CDN)
 
 ## Быстрый старт
 

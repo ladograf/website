@@ -141,15 +141,6 @@ a:hover {
   text-decoration: none;
 }
 
-/* Упоминания бренда в тексте — акцентным Pochaevsk/Triodion, без смены цвета и насыщенности */
-.lg-brand-word {
-  font-family: var(--lg-font-display);
-  font-size: 1.06em;
-  font-weight: inherit;
-  letter-spacing: 0.01em;
-  line-height: inherit;
-}
-
 .lg-brand:hover {
   color: var(--lg-primary);
 }
@@ -600,14 +591,12 @@ a:hover {
   line-height: 1.45;
 }
 
-/* Акцентная подпись в подвале — тем же старопечатным шрифтом, что буквица и логотип */
-.lg-footer-made {
-  color: var(--lg-text);
+/* Первое слово описания в подвале — тем же старопечатным шрифтом, что буквица и логотип */
+.lg-footer-brand {
   font-family: var(--lg-font-display);
-  font-size: 1.1rem;
+  font-size: 1.06em;
   font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1;
 }
 
 /* Уважение к настройкам пользователя */

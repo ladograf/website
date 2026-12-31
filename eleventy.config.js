@@ -77,6 +77,64 @@ export default function (eleventyConfig) {
       .trim();
   });
 
+  // Бренд-слово в видимом тексте страниц: «Ладограф» и «Ладограф (Ladograf)»
+  // получают акцентный шрифт Pochaevsk/Triodion только в начале предложения
+  // (или как самостоятельная фраза). Внутри и в конце фразы оставляем Inter.
+  // Не трогаем meta/атрибуты, скрипты, стили, SVG, код и содержимое <head>.
+  const brandWordRe = /Ладограф(?:[а-яё]+)?(?:\s*\(Ladograf\))?/g;
+  const brandSkipTags = new Set(["script", "style", "svg", "code", "pre", "textarea", "kbd", "samp"]);
+  const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+  function wrapBrandAtSentenceStart(text) {
+    return text.replace(brandWordRe, (match, offset, whole) => {
+      const before = whole.slice(0, offset);
+      const atSentenceStart = /(?:^|[.!?…])\s*$/.test(before);
+      return atSentenceStart
+        ? `<span class="lg-brand-word">${match}</span>`
+        : match;
+    });
+  }
+
+  eleventyConfig.addTransform("brandWord", function (content, outputPath) {
+    if (!outputPath || !String(outputPath).endsWith(".html")) return content;
+
+    const parts = String(content).split(/(<!--[\s\S]*?-->|<[^>]*>)/g);
+    const out = [];
+    let skipStack = [];
+    let inHead = false;
+
+    for (const part of parts) {
+      if (!part) continue;
+
+      if (part.startsWith("<") && part.endsWith(">")) {
+        const match = part.match(/^<\s*(\/?)\s*([a-zA-Z][a-zA-Z0-9:-]*)/);
+        if (match) {
+          const closing = match[1] === "/";
+          const tag = match[2].toLowerCase();
+          const selfClosing = /\/\s*>$/.test(part) || voidTags.has(tag);
+
+          if (tag === "head") {
+            inHead = !closing;
+          } else if (brandSkipTags.has(tag) && !selfClosing) {
+            if (closing) {
+              const idx = skipStack.lastIndexOf(tag);
+              if (idx !== -1) skipStack = skipStack.slice(0, idx);
+            } else {
+              skipStack.push(tag);
+            }
+          }
+        }
+        out.push(part);
+      } else if (inHead || skipStack.length > 0) {
+        out.push(part);
+      } else {
+        out.push(wrapBrandAtSentenceStart(part));
+      }
+    }
+
+    return out.join("");
+  });
+
   // ISO-дата (YYYY-MM-DD) для sitemap.xml.
   eleventyConfig.addFilter("dateToIso", (value) => {
     if (!value) return "";

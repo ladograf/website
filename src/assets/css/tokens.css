@@ -136,6 +136,8 @@
 
 :root {
   color-scheme: light;
+  --lg-navbar-bg: rgba(248, 250, 252, 0.86);
+  --lg-demo-card-bg: rgba(255, 255, 255, 0.72);
 
   /* Поверхности и текст */
   --lg-bg: #f8fafc;
@@ -191,4 +193,44 @@
   /* Слои */
   --lg-z-header: 1030;
   --lg-z-skip: 2000;
+}
+
+/* Тёмная тема: переопределяем поверхности, текст, границы и акценты */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --lg-navbar-bg: rgba(11, 17, 32, 0.86);
+  --lg-demo-card-bg: rgba(17, 24, 39, 0.78);
+
+  --lg-bg: #0b1120;
+  --lg-surface: #111827;
+  --lg-surface-muted: #1e293b;
+  --lg-text: #f8fafc;
+  --lg-text-muted: #cbd5e1;
+  --lg-text-subtle: #94a3b8;
+  --lg-border: #1e293b;
+  --lg-border-strong: #334155;
+
+  --lg-primary: #60a5fa;
+  --lg-primary-hover: #93c5fd;
+  --lg-primary-soft: rgba(59, 130, 246, 0.16);
+  --lg-primary-border: rgba(96, 165, 250, 0.38);
+  --lg-accent: #38bdf8;
+  --lg-accent-soft: rgba(56, 189, 248, 0.14);
+  --lg-success: #34d399;
+  --lg-success-soft: rgba(16, 185, 129, 0.14);
+  --lg-danger: #fb7185;
+  --lg-danger-soft: rgba(244, 63, 94, 0.14);
+
+  --lg-gradient-brand: linear-gradient(135deg, var(--lg-primary) 0%, var(--lg-accent) 100%);
+  --lg-gradient-hero: radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.18), transparent 42%),
+    radial-gradient(circle at 15% 25%, rgba(29, 78, 216, 0.22), transparent 48%),
+    var(--lg-bg);
+
+  --lg-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --lg-shadow-md: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+  --lg-shadow-lg: 0 28px 60px -18px rgba(0, 0, 0, 0.6);
+  --lg-shadow-brand: 0 14px 32px -12px rgba(37, 99, 235, 0.55);
+  --lg-focus-color: #38bdf8;
+  --lg-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.38);
 }

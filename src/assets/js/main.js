@@ -10,6 +10,90 @@
   }
 
   ready(function () {
+    // Тема: светлая / тёмная с сохранением выбора и автоопределением при первом визите.
+    var THEME_KEY = "ladograf-theme";
+    var root = document.documentElement;
+    var themeToggles = document.querySelectorAll("[data-theme-toggle]");
+    var darkSchemeQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+
+    function getStoredTheme() {
+      try {
+        var value = window.localStorage.getItem(THEME_KEY);
+        return value === "dark" || value === "light" ? value : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function getPreferredTheme() {
+      var stored = getStoredTheme();
+      if (stored) {
+        return stored;
+      }
+      return darkSchemeQuery && darkSchemeQuery.matches ? "dark" : "light";
+    }
+
+    function updateThemeToggle(theme) {
+      themeToggles.forEach(function (button) {
+        button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+        button.setAttribute(
+          "title",
+          theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему"
+        );
+        button.querySelectorAll("[data-theme-icon]").forEach(function (icon) {
+          var targetTheme = icon.getAttribute("data-theme-icon");
+          var visible =
+            (theme === "dark" && targetTheme === "light") ||
+            (theme === "light" && targetTheme === "dark");
+          icon.classList.toggle("d-none", !visible);
+        });
+      });
+    }
+
+    function applyTheme(theme, persist) {
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-bs-theme", theme);
+      updateThemeToggle(theme);
+
+      if (persist) {
+        try {
+          window.localStorage.setItem(THEME_KEY, theme);
+        } catch (error) {
+          // Локальное хранилище может быть недоступно в приватном режиме.
+        }
+      }
+
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", theme === "dark" ? "#0b1120" : "#1d4ed8");
+      }
+    }
+
+    applyTheme(getPreferredTheme(), false);
+
+    themeToggles.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(current === "dark" ? "light" : "dark", true);
+      });
+    });
+
+    if (darkSchemeQuery) {
+      var handleSchemeChange = function (event) {
+        if (!getStoredTheme()) {
+          applyTheme(event.matches ? "dark" : "light", false);
+        }
+      };
+      if (typeof darkSchemeQuery.addEventListener === "function") {
+        darkSchemeQuery.addEventListener("change", handleSchemeChange);
+      } else if (typeof darkSchemeQuery.addListener === "function") {
+        darkSchemeQuery.addListener(handleSchemeChange);
+      }
+    }
+
     var prefersReducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;

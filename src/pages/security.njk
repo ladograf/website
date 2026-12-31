@@ -1,0 +1,259 @@
+---
+layout: layouts/base.njk
+permalink: /security/
+title: "Безопасность и 152-ФЗ"
+seoTitle: "Безопасность данных и 152-ФЗ — Ладограф"
+description: "Как Ладограф защищает персональные данные: локальное обезличивание до отправки в облако, обратимое восстановление на компьютере, аудит без ПДн и осознанная работа с требованиями 152-ФЗ."
+keywords:
+  - безопасность данных
+  - 152-ФЗ
+  - обезличивание персональных данных
+  - санитайзер ПДн
+  - локальная обработка
+  - аудит
+updated: 2026-12-31
+---
+<section class="lg-hero lg-hero--compact" aria-labelledby="security-title">
+  <div class="lg-hero-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-9">
+        <span class="lg-pill mb-3"><i class="bi bi-shield-check" aria-hidden="true"></i> Безопасность и 152-ФЗ</span>
+        <h1 class="lg-hero-title" id="security-title">Персональные данные остаются <span class="text-gradient">под вашим контролем</span></h1>
+        <p class="lg-hero-lead lg-dropcap">
+          Ладограф построен вокруг простого принципа: в облачную модель не должен уходить открытый текст
+          с персональными данными. Санитайзер маскирует чувствительные сведения на вашем компьютере,
+          а после ответа модели восстанавливает их локально.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a class="btn btn-brand" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i>
+            Исходный код санитайзера
+          </a>
+          <a class="btn btn-outline-soft" href="/docs/">Как запустить</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section" aria-labelledby="masked-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="lg-eyebrow">Что защищается</span>
+        <h2 class="lg-section-title" id="masked-title">Санитайзер находит типовые ПДн</h2>
+        <p class="lg-lead">
+          Базовые правила работают сразу, без настройки. Для отраслевых сущностей можно добавить
+          собственный словарь замен — например, названия организаций, адреса или номера договоров.
+        </p>
+        <ul class="lg-check-list mb-0">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>ФИО</strong> — полное написание и инициалы</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Телефоны</strong> — российские номера в разных форматах</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Email</strong> — адреса электронной почты</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>ИНН и СНИЛС</strong> — 10/12-значный ИНН и номер СНИЛС</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Паспортные данные</strong> — серия, номер и код подразделения</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Свои сущности</strong> — через словарь <code>custom_terms</code></span></li>
+        </ul>
+      </div>
+      <div class="col-lg-7">
+        <div class="lg-card lg-card-padded">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h3 class="h5 fw-bold mb-0">Пример преобразования</h3>
+            <span class="lg-badge lg-badge-primary">Демонстрационные данные</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="small text-secondary text-uppercase fw-semibold mb-2">На компьютере</div>
+              <div class="lg-code-block lg-code-block--light small">
+                <code>Директор: Иванов Иван Иванович
+Тел.: +7 (999) 123-45-67
+Email: ivanov@example.com
+ИНН: 7700000000
+СНИЛС: 123-456-789 00
+Паспорт: 45 08 № 123456</code>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="small text-secondary text-uppercase fw-semibold mb-2">Уходит в облако</div>
+              <div class="lg-terminal">
+                <div class="lg-terminal-body p-3">
+                  <div class="lg-code-box lg-code-box--compact small mb-0">
+                    Директор: <span class="lg-pii-token">[[PII_PERSON_001]]</span><br>
+                    Тел.: <span class="lg-pii-token">[[PII_PHONE_001]]</span><br>
+                    Email: <span class="lg-pii-token">[[PII_EMAIL_001]]</span><br>
+                    ИНН: <span class="lg-pii-token">[[PII_INN_001]]</span><br>
+                    СНИЛС: <span class="lg-pii-token">[[PII_SNILS_001]]</span><br>
+                    Паспорт: <span class="lg-pii-token">[[PII_PASSPORT_001]]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="small text-secondary mt-3 mb-0">
+            После ответа модели маркеры заменяются исходными значениями в памяти на компьютере пользователя.
+            Карта замен не отправляется в облако и не записывается на диск.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section lg-section-muted" aria-labelledby="pipeline-security-title">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-up">
+        <a
+          class="glightbox d-block lg-card lg-card-padded text-decoration-none"
+          href="/assets/img/architecture-pipeline.svg"
+          data-gallery="security-pipeline"
+          data-glightbox="title: Архитектура PII-безопасного пайплайна Ладограф"
+          aria-label="Открыть схему пайплайна в увеличенном виде"
+        >
+          <img
+            src="/assets/img/architecture-pipeline.svg"
+            alt="Схема безопасного пайплайна Ладограф: локальное маскирование ПДн, облачный LLM, локальное восстановление, аудит"
+            class="img-fluid w-100"
+            width="960"
+            height="460"
+            loading="lazy"
+          >
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <span class="lg-eyebrow">Как это устроено</span>
+        <h2 class="lg-section-title" id="pipeline-security-title">Пять шагов безопасного пайплайна</h2>
+        <ol class="lg-check-list lg-check-list--plain mb-4">
+          <li><i class="bi bi-1-circle" aria-hidden="true"></i><span><strong>Навык.</strong> Инструкции выбранного навыка загружаются из локального каталога <code>skills/</code>.</span></li>
+          <li><i class="bi bi-2-circle" aria-hidden="true"></i><span><strong>Маскирование.</strong> Текст пользователя и документа обезличивается целиком до обращения к сети.</span></li>
+          <li><i class="bi bi-3-circle" aria-hidden="true"></i><span><strong>LLM.</strong> В облачный API отправляется только обезличенный контекст с маркерами.</span></li>
+          <li><i class="bi bi-4-circle" aria-hidden="true"></i><span><strong>Восстановление.</strong> Ответ модели сопоставляется с картой замен и возвращается в исходном виде.</span></li>
+          <li><i class="bi bi-5-circle" aria-hidden="true"></i><span><strong>Аудит.</strong> В <code>workspace/audit.log</code> пишутся только метаданные операции.</span></li>
+        </ol>
+        <div class="lg-note">
+          <strong>Карта замен</strong> живёт только в оперативной памяти на время выполнения задачи.
+          Она не возвращается из пайплайна, не сохраняется на диск и не попадает в журнал.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section" aria-labelledby="audit-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6">
+        <span class="lg-eyebrow">Аудит</span>
+        <h2 class="lg-section-title" id="audit-title">Журнал без ПДн и текста документов</h2>
+        <p class="lg-lead">
+          Каждое обращение к модели фиксируется в <code>workspace/audit.log</code> в формате JSON Lines.
+          Запись помогает понять, что происходило, не раскрывая содержимое документов.
+        </p>
+        <ul class="lg-check-list mb-0">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><code>timestamp</code> — дата и время операции</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><code>skill</code> — имя использованного навыка</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><code>provider</code> — выбранный LLM-провайдер</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><code>masked_entities</code> — количество замаскированных сущностей</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><code>status</code> — результат выполнения: <code>ok</code> или <code>error</code></span></li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="lg-terminal">
+          <div class="lg-terminal-header">
+            <span class="lg-terminal-title">workspace/audit.log</span>
+            <span class="lg-dots" aria-hidden="true">
+              <span class="lg-dot lg-dot-red"></span>
+              <span class="lg-dot lg-dot-yellow"></span>
+              <span class="lg-dot lg-dot-green"></span>
+            </span>
+          </div>
+          <div class="lg-terminal-body">
+            <pre class="lg-code-block mb-0"><code>{
+  "timestamp": "2026-12-31T09:00:00Z",
+  "skill": "docx-template-checker",
+  "provider": "mock",
+  "masked_entities": 9,
+  "status": "ok"
+}</code></pre>
+            <p class="lg-terminal-status mb-0">
+              В журнале нет текста документа, персональных данных, промптов и карты замен.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section lg-section-muted" aria-labelledby="law-title">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-4 mb-lg-5">
+      <div class="col-lg-9">
+        <span class="lg-eyebrow">152-ФЗ</span>
+        <h2 class="lg-section-title" id="law-title">Честно о возможностях и границах</h2>
+        <p class="lg-lead mx-auto mb-0">
+          Ладограф помогает выстроить бережную работу с персональными данными, но не является
+          сертифицированным средством защиты информации и не заменяет юридическую оценку.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6" data-aos="fade-up">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-check2-shield" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold">Что Ладограф помогает сделать</h3>
+          <ul class="lg-check-list small mb-0">
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Снизить объём персональных данных, передаваемых в облачные сервисы</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Хранить карту замен и результаты обработки локально</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Вести обезличенный журнал операций для внутреннего контроля</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Осознанно выбирать российского LLM-провайдера и собственный ключ</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold">Чего инструмент не заменяет</h3>
+          <ul class="lg-check-list small mb-0">
+            <li><i class="bi bi-dash-circle" aria-hidden="true"></i><span>Юридическую оценку обработки ПДн и требований 152-ФЗ</span></li>
+            <li><i class="bi bi-dash-circle" aria-hidden="true"></i><span>Организационные и технические меры защиты в компании</span></li>
+            <li><i class="bi bi-dash-circle" aria-hidden="true"></i><span>Полное обнаружение ПДн в свободной форме, сканах и нестандартных таблицах</span></li>
+            <li><i class="bi bi-dash-circle" aria-hidden="true"></i><span>Ответственность за условия обработки данных у выбранного провайдера</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-10">
+        <div class="lg-note">
+          <strong>Важно.</strong> Санитайзер — базовый эвристический слой. Для чувствительных документов
+          используйте локальную обработку, проверяйте настройки собственного словаря замен и учитывайте
+          внутренние регламенты организации. Решение о передаче данных в облачный сервис всегда остаётся
+          за пользователем.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section pt-0">
+  <div class="container">
+    <div class="lg-cta-band" data-aos="fade-up">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="h2 mb-2">Безопасность начинается с архитектуры</h2>
+          <p class="mb-0">Посмотрите, как устроено открытое ядро и как подключить выбранного российского провайдера.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
+          <a class="btn btn-brand btn-lg" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i> Открытый код
+          </a>
+          <a class="btn btn-outline-soft btn-lg" href="/docs/">Быстрый старт</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

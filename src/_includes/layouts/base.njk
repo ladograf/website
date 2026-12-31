@@ -1,7 +1,7 @@
 {% set metaTitle = seoTitle or title or site.name %}
 {% set fullTitle = metaTitle %}
-{% if metaTitle != site.name and page.url != "/" %}
-  {% set fullTitle = metaTitle + " — " + site.name %}
+{% if not seoTitle and title and title != site.name and page.url != "/" %}
+  {% set fullTitle = title + " — " + site.name %}
 {% endif %}
 {% set metaDescription = description or site.description %}
 {% set canonicalUrl = site.url + page.url %}
@@ -20,7 +20,25 @@
   {% endif %}
 
   <meta name="theme-color" content="#1d4ed8">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+
+  {# Тема применяется до отрисовки страницы, чтобы не было вспышки светлой темы #}
+  <script>
+    (function () {
+      try {
+        var key = "ladograf-theme";
+        var saved = localStorage.getItem(key);
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-bs-theme", "light");
+      }
+    })();
+  </script>
 
   {# Open Graph и Twitter Card #}
   <meta property="og:type" content="{{ ogType or 'website' }}">
@@ -38,8 +56,10 @@
   <meta name="twitter:description" content="{{ metaDescription }}">
   <meta name="twitter:image" content="{{ ogImage }}">
 
-  {# Иконки #}
+  {# Иконки и манифест #}
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   {# Локальные шрифты: предзагружаем основные начертания Inter #}
   <link rel="preload" href="/assets/vendor/fonts/inter/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,6 +72,7 @@
   <link rel="stylesheet" href="/assets/vendor/glightbox/glightbox.min.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
 
   <noscript>
     <style>[data-aos]{opacity:1!important;transform:none!important}</style>

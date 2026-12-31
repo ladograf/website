@@ -1,0 +1,491 @@
+---
+layout: layouts/base.njk
+permalink: /
+seoTitle: "Ладограф — открытая российская ИИ-платформа для документов"
+title: "Ладограф"
+description: "Ладограф — открытая российская десктопная платформа и универсальное ИИ-рабочее пространство для документов, файлов и рабочих задач. Локальное обезличивание ПДн, портативный Python, свободный выбор LLM-провайдера."
+keywords:
+  - Ладограф
+  - ИИ-рабочее пространство
+  - автоматизация делопроизводства
+  - защита персональных данных
+  - 152-ФЗ
+  - OpenCode
+  - российские LLM
+updated: 2026-12-31
+---
+<section class="lg-hero" aria-labelledby="hero-title">
+  <div class="lg-hero-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="lg-pill mb-3">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+          Open Source · Windows · локальная защита ПДн
+        </span>
+        <h1 class="lg-hero-title" id="hero-title">
+          ИИ-рабочее пространство для <span class="text-gradient">документов, файлов и задач</span>
+        </h1>
+        <p class="lg-hero-lead">
+          <strong>Ладограф (Ladograf)</strong> — открытая российская десктопная платформа, которая помогает
+          решать повседневные и рабочие задачи без технической возни. Документы обрабатываются локально,
+          персональные данные маскируются до отправки в облако, а провайдера ИИ вы выбираете сами.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-2 mb-2">
+          <a class="btn btn-brand btn-lg" href="#capabilities">
+            Возможности платформы
+            <i class="bi bi-arrow-down-short ms-1" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-outline-soft btn-lg" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i>
+            Открытый код
+          </a>
+        </div>
+        <ul class="lg-trust-list">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Ядро OpenCode (MIT)</li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Без установки Python и GPU</li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Без обязательной подписки</li>
+        </ul>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="lg-demo-card" data-pii-demo>
+          <div class="lg-demo-toolbar">
+            <div class="lg-demo-tabs" role="group" aria-label="Сценарии демонстрации санитайзера">
+              <button type="button" class="btn btn-outline-soft lg-demo-tab" data-pii-scenario="contract" aria-pressed="true">Договор</button>
+              <button type="button" class="btn btn-outline-soft lg-demo-tab" data-pii-scenario="hr" aria-pressed="false">Приказ</button>
+              <button type="button" class="btn btn-outline-soft lg-demo-tab" data-pii-scenario="edu" aria-pressed="false">Рабочая программа</button>
+            </div>
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" role="switch" id="piiMaskToggle" checked>
+              <label class="form-check-label" for="piiMaskToggle">Маскировать ПДн</label>
+            </div>
+          </div>
+
+          <div class="lg-terminal">
+            <div class="lg-terminal-header">
+              <span class="lg-terminal-title">
+                <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>
+                <span data-pii-filename>Договор_поставки_2027.docx</span>
+              </span>
+              <span class="lg-dots" aria-hidden="true">
+                <span class="lg-dot lg-dot-red"></span>
+                <span class="lg-dot lg-dot-yellow"></span>
+                <span class="lg-dot lg-dot-green"></span>
+              </span>
+            </div>
+            <div class="lg-terminal-body">
+              <div class="lg-code-box" data-pii-content aria-live="polite"></div>
+              <p class="lg-terminal-status mb-0" data-pii-stats aria-live="polite"></p>
+            </div>
+          </div>
+
+          <p class="lg-demo-disclaimer">
+            Все данные в демонстрации вымышлены. Исходные значения остаются на компьютере пользователя.
+            <a href="/security/" class="fw-semibold">Как это работает</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section" id="capabilities" aria-labelledby="capabilities-title">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-4 mb-lg-5">
+      <div class="col-lg-8">
+        <span class="lg-eyebrow">Возможности</span>
+        <h2 class="lg-section-title display-6" id="capabilities-title">Один центр для документов, файлов и ИИ</h2>
+        <p class="lg-lead mx-auto mb-0">
+          Ладограф объединяет инструменты, которые обычно приходится собирать по частям: работу с документами,
+          локальную защиту данных, навыки для типовых задач и подключение российских языковых моделей.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8" data-aos="fade-up">
+        <article class="lg-card lg-card-padded lg-card-featured h-100">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-7">
+              <span class="lg-icon-box"><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
+              <h3 class="h4 fw-bold mb-2">Единый ИИ-центр для документов и файлов</h3>
+              <p class="text-secondary mb-3">
+                Обрабатывайте документы Word, таблицы, PDF и презентации в одном рабочем пространстве.
+                Извлекайте текст из абзацев, таблиц и колонтитулов, проверяйте оформление по ГОСТ
+                и подключайте собственные сценарии обработки.
+              </p>
+              <ul class="lg-check-list lg-check-list--plain small mb-0">
+                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Безопасный пайплайн обработки документов</span></li>
+                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Библиотеки для Word, Excel, PDF и презентаций</span></li>
+                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Локальные файлы и рабочие материалы под рукой</span></li>
+              </ul>
+            </div>
+            <div class="col-md-5">
+              <div class="d-flex flex-column gap-2">
+                <div class="lg-note d-flex align-items-center gap-2 mb-0"><i class="bi bi-file-earmark-word" aria-hidden="true"></i> Документы Word и ГОСТ</div>
+                <div class="lg-note d-flex align-items-center gap-2 mb-0"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> Таблицы и отчёты</div>
+                <div class="lg-note d-flex align-items-center gap-2 mb-0"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF-документы</div>
+                <div class="lg-note d-flex align-items-center gap-2 mb-0"><i class="bi bi-easel2" aria-hidden="true"></i> Презентации и шаблоны</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+          <h3 class="h4 fw-bold mb-2">Локальная защита ПДн</h3>
+          <p class="text-secondary">
+            Санитайзер находит ФИО, телефоны, email, ИНН, СНИЛС и паспортные данные, заменяет их маркерами
+            и восстанавливает ответ уже на вашем компьютере. В облако уходит только обезличенный текст.
+          </p>
+          <a class="fw-semibold text-decoration-none" href="/security/">
+            Подробнее о защите данных <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold mb-2">Встроенный портативный Python</h3>
+          <p class="text-secondary mb-0">
+            Изолированное окружение Windows embeddable Python с нужными библиотеками. Не требует установки
+            Python в систему, не использует GPU и запускается готовыми лаунчерами.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-plug" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold mb-2">Свободный выбор ИИ-провайдера</h3>
+          <p class="text-secondary mb-0">
+            Подключайте ведущие российские облачные модели и единые API-шлюзы со своим ключом.
+            Без привязки к одному поставщику и без обязательной подписки на платформу.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-magic" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold mb-2">Модульные навыки</h3>
+          <p class="text-secondary mb-0">
+            Навыки в формате <code>SKILL.md</code> описывают конкретные задачи: проверку ГОСТ, работу
+            с документами и деловые сценарии. Набор обновляется офлайн-безопасно и подключается по мере необходимости.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-6" data-aos="fade-up">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold mb-2">Открытое ядро на базе OpenCode</h3>
+          <p class="text-secondary mb-0">
+            Открытая часть развивается под лицензией MIT. Изучайте код, предлагайте улучшения,
+            создавайте собственные навыки и используйте платформу без «чёрных ящиков».
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-clipboard2-check" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold mb-2">Аудит без персональных данных</h3>
+          <p class="text-secondary mb-0">
+            Журнал операций фиксирует только время, навык, провайдера, количество замаскированных сущностей
+            и статус. Текст документа и исходные значения в журнал не попадают.
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section lg-section-muted" id="how-it-works" aria-labelledby="pipeline-title">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="lg-eyebrow">Как это работает</span>
+        <h2 class="lg-section-title" id="pipeline-title">Безопасный пайплайн: от навыка до готового результата</h2>
+        <p class="lg-lead">
+          Персональные данные маскируются на вашем компьютере до обращения к облачному API.
+          Карта замен остаётся в оперативной памяти и никогда не записывается на диск.
+        </p>
+        <ol class="lg-check-list lg-check-list--plain mb-4">
+          <li><i class="bi bi-1-circle" aria-hidden="true"></i><span><strong>Навык.</strong> Загружаются инструкции выбранного навыка из открытого или корпоративного набора.</span></li>
+          <li><i class="bi bi-2-circle" aria-hidden="true"></i><span><strong>Локальное маскирование.</strong> Санитайзер заменяет ПДн на маркеры вида <code>[[PII_PERSON_001]]</code>.</span></li>
+          <li><i class="bi bi-3-circle" aria-hidden="true"></i><span><strong>Облачная модель.</strong> В выбранный российский LLM или шлюз уходит только обезличенный контекст.</span></li>
+          <li><i class="bi bi-4-circle" aria-hidden="true"></i><span><strong>Восстановление.</strong> Ответ модели дополняется исходными значениями локально.</span></li>
+          <li><i class="bi bi-5-circle" aria-hidden="true"></i><span><strong>Аудит.</strong> В журнал добавляется строка без ПДн и текста документа.</span></li>
+        </ol>
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a class="btn btn-brand" href="/security/">
+            <i class="bi bi-shield-check me-1" aria-hidden="true"></i>
+            Безопасность и 152-ФЗ
+          </a>
+          <a class="btn btn-outline-soft" href="{{ site.github.providersDocs }}" target="_blank" rel="noopener noreferrer">
+            Документация провайдеров
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-up">
+        <a
+          class="glightbox d-block lg-card lg-card-padded text-decoration-none"
+          href="/assets/img/architecture-pipeline.svg"
+          data-gallery="pipeline"
+          data-glightbox="title: Архитектура PII-безопасного пайплайна; description: Навык → локальное маскирование ПДн → облачный LLM → локальное восстановление → аудит без ПДн"
+          aria-label="Открыть схему пайплайна в увеличенном виде"
+        >
+          <img
+            src="/assets/img/architecture-pipeline.svg"
+            alt="Схема PII-безопасного пайплайна Ладограф: навык, локальное маскирование ПДн, облачный LLM, локальное восстановление и аудит без ПДн"
+            class="img-fluid w-100"
+            width="960"
+            height="460"
+            loading="lazy"
+          >
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4 mb-lg-5">
+      <div>
+        <span class="lg-eyebrow">Дорожная карта</span>
+        <h2 class="lg-section-title mb-2" id="roadmap-title">От Windows-сборки к экосистеме</h2>
+        <p class="lg-lead mb-0">Развиваем Ладограф поэтапно: от надёжного рабочего инструмента для Windows к кроссплатформенной и мобильной экосистеме.</p>
+      </div>
+      <a class="btn btn-outline-soft flex-shrink-0" href="/roadmap/">
+        Вся дорожная карта <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <article class="lg-roadmap-card is-current h-100">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="lg-roadmap-stage">Этап 1</span>
+            <span class="lg-badge lg-badge-primary">Текущий фокус</span>
+          </div>
+          <h3 class="h5 fw-bold">Windows-сборка «из коробки»</h3>
+          <p class="text-secondary">Готовый рабочий инструмент для документов и локальных файлов.</p>
+          <ul class="lg-check-list small mb-0">
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Документы и локальные файлы</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Санитайзер ПДн и аудит без ПДн</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Быстрое подключение российских облаков и LLM-шлюзов</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-roadmap-card h-100">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="lg-roadmap-stage">Этап 2</span>
+            <span class="lg-badge lg-badge-warning">В развитии</span>
+          </div>
+          <h3 class="h5 fw-bold">Рабочее пространство и автоматизация</h3>
+          <p class="text-secondary">Лаунчер действий поверх ОС и помощь в браузере.</p>
+          <ul class="lg-check-list small mb-0">
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Режим рабочего пространства</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Ярлыки и команды поверх Windows</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Автоматизация действий в браузере</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <article class="lg-roadmap-card h-100">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="lg-roadmap-stage">Этап 3</span>
+            <span class="lg-badge lg-badge-success">В перспективе</span>
+          </div>
+          <h3 class="h5 fw-bold">Кроссплатформенная экосистема</h3>
+          <p class="text-secondary">Ладограф не только для Windows.</p>
+          <ul class="lg-check-list small mb-0">
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Клиент для Linux и macOS</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Мобильный компаньон</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Единые сценарии и доступ к результатам</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section lg-section-muted" id="open-source" aria-labelledby="open-source-title">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="lg-eyebrow">Open Source</span>
+        <h2 class="lg-section-title" id="open-source-title">Открытое ядро. Свобода выбора. Ваши данные</h2>
+        <p class="lg-lead">
+          Ладограф строится по модели Open Core: открытая часть доступна каждому, а расширенные
+          и корпоративные наборы навыков подключаются по желанию. Вы не привязаны к одному
+          поставщику ИИ и не платите за обязательную подписку на платформу.
+        </p>
+        <ul class="lg-check-list mb-4">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Исходный код ядра на GitHub под лицензией MIT</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Собственный API-ключ любого поддерживаемого провайдера</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Локальные файлы, журналы и карта замен остаются у вас</span></li>
+        </ul>
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a class="btn btn-brand" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i>
+            platform-core на GitHub
+          </a>
+          <a class="btn btn-outline-soft" href="{{ site.github.providersDocs }}" target="_blank" rel="noopener noreferrer">
+            Настройка провайдеров
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="lg-terminal">
+          <div class="lg-terminal-header">
+            <span class="lg-terminal-title">PowerShell · быстрый старт ядра</span>
+            <span class="lg-dots" aria-hidden="true">
+              <span class="lg-dot lg-dot-red"></span>
+              <span class="lg-dot lg-dot-yellow"></span>
+              <span class="lg-dot lg-dot-green"></span>
+            </span>
+          </div>
+          <div class="lg-terminal-body">
+            <pre class="lg-code-block mb-0"><code>git clone https://github.com/ladograf/platform-core.git
+cd platform-core
+
+# Сборка портативного окружения
+powershell -NoProfile -ExecutionPolicy Bypass ^
+  -File .\scripts\build-portable-win.ps1
+
+# Демонстрационный PII-безопасный прогон
+.\runtime\python\python.exe -m core.app demo-run ^
+  --skill docx-template-checker --provider mock</code></pre>
+          </div>
+        </div>
+        <p class="small text-secondary mt-2 mb-0">
+          Команды работают на Windows 10/11 x64. Подробнее — в <a href="/docs/">документации</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="text-center mb-4 mb-lg-5">
+          <span class="lg-eyebrow">Вопросы и ответы</span>
+          <h2 class="lg-section-title" id="faq-title">Частые вопросы о Ладографе</h2>
+        </div>
+
+        <div class="accordion lg-faq" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
+                Нужно ли устанавливать Python или покупать видеокарту?
+              </button>
+            </h3>
+            <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Нет. Встроенный портативный Python уже содержит нужные библиотеки и изолирован от системы.
+                Тяжёлые модели не запускаются локально, поэтому GPU не требуется — достаточно обычного CPU.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                Что происходит с моими персональными данными?
+              </button>
+            </h3>
+            <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Перед обращением к облачной модели санитайзер маскирует персональные данные на вашем компьютере.
+                В облако отправляется только обезличенный текст с маркерами, а исходные значения восстанавливаются
+                локально. Карта замен не записывается на диск и не попадает в журнал аудита.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                Обязательна ли подписка на Ладограф?
+              </button>
+            </h3>
+            <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Нет. Открытое ядро и базовые навыки доступны без обязательной подписки. Вы сами выбираете
+                российского LLM-провайдера и используете собственный API-ключ. Дополнительные профессиональные
+                и корпоративные навыки подключаются по желанию.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                Можно ли работать без интернета?
+              </button>
+            </h3>
+            <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Набор навыков и демонстрационный режим работают локально и не требуют сети. Для обращения
+                к облачной языковой модели интернет понадобится, но его можно использовать с любым выбранным
+                вами российским провайдером или единым API-шлюзом.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading5">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+                Заменяет ли санитайзер требования 152-ФЗ?
+              </button>
+            </h3>
+            <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Нет. Санитайзер — практический инструмент, который помогает снизить риски и подготовить данные
+                к безопасной обработке. Он не является сертифицированным средством защиты информации и не заменяет
+                юридическую оценку и организационные меры по 152-ФЗ.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section pt-0">
+  <div class="container">
+    <div class="lg-cta-band" data-aos="fade-up">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="h2 mb-2">Попробуйте Ладограф в деле</h2>
+          <p class="mb-0">
+            Изучите открытый код, запустите локальный демо-прогон и выберите удобный способ работы с документами.
+          </p>
+        </div>
+        <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
+          <a class="btn btn-brand btn-lg" href="/docs/">
+            Быстрый старт
+            <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-outline-soft btn-lg" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

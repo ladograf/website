@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+title: "Страница не найдена"
+seoTitle: "Страница не найдена — Ладограф"
+description: "Запрошенная страница не найдена. Перейдите на главную страницу сайта Ладограф или воспользуйтесь поиском."
+noindex: true
+excludeFromSearch: true
+---
+<section class="lg-hero lg-hero--compact" aria-labelledby="notfound-title">
+  <div class="lg-hero-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <p class="lg-404-code mb-2" aria-hidden="true">404</p>
+        <h1 class="lg-hero-title" id="notfound-title">Страница не найдена</h1>
+        <p class="lg-hero-lead mx-auto">
+          Возможно, адрес изменён или в ссылке опечатка. Вернитесь на главную, откройте документацию
+          или воспользуйтесь поиском по сайту.
+        </p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+          <a class="btn btn-brand btn-lg" href="/">
+            <i class="bi bi-house-door me-1" aria-hidden="true"></i>
+            На главную
+          </a>
+          <a class="btn btn-outline-soft btn-lg" href="/docs/">Документация</a>
+          <button type="button" class="btn btn-outline-soft btn-lg" data-open-search>
+            <i class="bi bi-search me-1" aria-hidden="true"></i>
+            Поиск
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section pt-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <a class="lg-link-card" href="/features/">
+              <span>
+                <span class="d-block fw-bold mb-1">Возможности</span>
+                <span class="d-block small text-secondary">Что уже умеет платформа</span>
+              </span>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a class="lg-link-card" href="/security/">
+              <span>
+                <span class="d-block fw-bold mb-1">Безопасность</span>
+                <span class="d-block small text-secondary">Защита ПДн и 152-ФЗ</span>
+              </span>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a class="lg-link-card" href="/contacts/">
+              <span>
+                <span class="d-block fw-bold mb-1">Контакты</span>
+                <span class="d-block small text-secondary">Официальные ресурсы проекта</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

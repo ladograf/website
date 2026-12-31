@@ -1,0 +1,175 @@
+---
+layout: layouts/base.njk
+permalink: /roadmap/
+title: "Дорожная карта"
+seoTitle: "Дорожная карта Ладограф — от Windows-сборки к экосистеме"
+description: "Дорожная карта Ладограф: этап 1 — Windows-сборка из коробки, документы, защита ПДн и российские LLM; этап 2 — рабочее пространство, ярлыки и автоматизация браузера; этап 3 — Linux, macOS и мобильный компаньон."
+keywords:
+  - дорожная карта Ладограф
+  - roadmap
+  - Windows сборка
+  - автоматизация браузера
+  - кроссплатформенный клиент
+  - мобильный компаньон
+updated: 2026-12-31
+---
+<section class="lg-hero lg-hero--compact" aria-labelledby="roadmap-page-title">
+  <div class="lg-hero-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-9">
+        <span class="lg-pill mb-3"><i class="bi bi-signpost-split" aria-hidden="true"></i> Дорожная карта</span>
+        <h1 class="lg-hero-title" id="roadmap-page-title">От надёжного инструмента для Windows к <span class="text-gradient">целой экосистеме</span></h1>
+        <p class="lg-hero-lead">
+          Мы развиваем Ладограф поэтапно: сначала — удобная и безопасная работа с документами «из коробки»,
+          затем — рабочее пространство и автоматизация, а в перспективе — кроссплатформенный и мобильный опыт.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a class="btn btn-brand" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i> Следить за развитием
+          </a>
+          <a class="btn btn-outline-soft" href="/docs/">Быстрый старт</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section" aria-labelledby="stages-title">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-4 mb-lg-5">
+      <div class="col-lg-8">
+        <span class="lg-eyebrow">Этапы развития</span>
+        <h2 class="lg-section-title" id="stages-title">Куда движется Ладограф</h2>
+        <p class="lg-lead mx-auto mb-0">Каждый следующий этап опирается на предыдущий: от локальной надёжности — к удобству каждый день и новой платформенной свободе.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <article class="lg-roadmap-card is-current h-100">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="lg-roadmap-stage">Этап 1</span>
+            <span class="lg-badge lg-badge-primary">Текущий фокус</span>
+          </div>
+          <h3 class="h4 fw-bold mb-2">Windows-сборка «из коробки»</h3>
+          <p class="text-secondary">
+            Рабочий инструмент, который запускается на обычном Windows-компьютере без ручной установки Python,
+            настройки виртуальных окружений и покупки видеокарты.
+          </p>
+          <ul class="lg-check-list small mb-4">
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Портативный Python и готовые лаунчеры</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Работа с документами Word и локальными файлами</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Санитайзер ПДн с локальным восстановлением</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Аудит без персональных данных</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Быстрое подключение российских облачных моделей и единых LLM-шлюзов</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Модульные навыки и интеграция с OpenCode</span></li>
+          </ul>
+          <a class="btn btn-brand w-100" href="/docs/">Попробовать ядро <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+        </article>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-roadmap-card h-100">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="lg-roadmap-stage">Этап 2</span>
+            <span class="lg-badge lg-badge-warning">В развитии</span>
+          </div>
+          <h3 class="h4 fw-bold mb-2">Рабочее пространство и автоматизация</h3>
+          <p class="text-secondary">
+            Ладограф становится не только инструментом для отдельных документов, но и удобным слоем поверх
+            операционной системы и браузера.
+          </p>
+          <ul class="lg-check-list small mb-4">
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Режим рабочего пространства / лаунчера</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Ярлыки, команды и быстрые действия поверх Windows</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Автоматизация повторяемых операций в браузере</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Сценарии, объединяющие документы, файлы и веб-сервисы</span></li>
+          </ul>
+          <div class="lg-note small mb-0">
+            Цель этапа — чтобы типовые рабочие цепочки запускались в один-два клика и при этом оставались
+            понятными и управляемыми для пользователя.
+          </div>
+        </article>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <article class="lg-roadmap-card h-100">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+            <span class="lg-roadmap-stage">Этап 3</span>
+            <span class="lg-badge lg-badge-success">В перспективе</span>
+          </div>
+          <h3 class="h4 fw-bold mb-2">Кроссплатформенная и мобильная экосистема</h3>
+          <p class="text-secondary">
+            Следующий шаг — сделать опыт Ладограф доступным не только на Windows, но и на других платформах.
+          </p>
+          <ul class="lg-check-list small mb-4">
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Кроссплатформенный клиент для Linux и macOS</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Мобильный компаньон для доступа к задачам и результатам</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Единые сценарии и настройки между устройствами</span></li>
+            <li><i class="bi bi-check-circle" aria-hidden="true"></i><span>Бережная работа с данными на каждом устройстве</span></li>
+          </ul>
+          <div class="lg-note small mb-0">
+            Мы не называем точных дат: качество и безопасность для нас важнее гонки за сроками.
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lg-section lg-section-muted" aria-labelledby="principles-title">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-4 mb-lg-5">
+      <div class="col-lg-8">
+        <span class="lg-eyebrow">Принципы развития</span>
+        <h2 class="lg-section-title" id="principles-title">Что остаётся неизменным на каждом этапе</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-unlock" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold">Открытость</h3>
+          <p class="text-secondary mb-0">Ядро развивается открыто под лицензией MIT. Пользователь видит, как устроены обработка документов и защита данных.</p>
+        </article>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold">Безопасность данных</h3>
+          <p class="text-secondary mb-0">Персональные данные по возможности остаются на устройстве пользователя, а в облако уходит только обезличенный контекст.</p>
+        </article>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <article class="lg-card lg-card-padded h-100">
+          <span class="lg-icon-box"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></span>
+          <h3 class="h5 fw-bold">Свобода выбора</h3>
+          <p class="text-secondary mb-0">Пользователь сам выбирает ИИ-провайдера, собственный ключ и набор навыков. Обязательной подписки на платформу нет.</p>
+        </article>
+      </div>
+    </div>
+    <p class="small text-secondary text-center mt-4 mb-0">
+      Дорожная карта отражает текущие планы команды и может уточняться по мере развития продукта и обратной связи пользователей.
+    </p>
+  </div>
+</section>
+
+<section class="lg-section pt-0">
+  <div class="container">
+    <div class="lg-cta-band" data-aos="fade-up">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="h2 mb-2">Хотите повлиять на развитие?</h2>
+          <p class="mb-0">Изучайте открытый код, сообщайте об идеях и предлагайте улучшения на GitHub.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
+          <a class="btn btn-brand btn-lg" href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-1" aria-hidden="true"></i> Открыть репозиторий
+          </a>
+          <a class="btn btn-outline-soft btn-lg" href="/contacts/">Связаться с нами</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

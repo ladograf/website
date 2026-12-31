@@ -7,14 +7,26 @@
   { url: "/contacts/", label: "Контакты" }
 ] %}
 
-<header class="lg-navbar sticky-top" role="banner">
+<header class="lg-navbar sticky-top">
   <nav class="navbar navbar-expand-lg py-2" aria-label="Основная навигация">
-    <div class="container flex-wrap">
-      <a class="navbar-brand lg-brand p-0 m-0 me-auto me-lg-3" href="/">
-        <img class="lg-brand-logo" src="/assets/img/logo.svg" alt="Ладограф — на главную" width="216" height="44">
+    <div class="container flex-wrap flex-lg-nowrap">
+      <a class="navbar-brand lg-brand p-0 m-0 me-auto me-lg-3" href="/" aria-label="Ладограф — на главную">
+        {% set logoId = "headerLogoTitle" %}
+        {% include "components/logo.njk" %}
       </a>
 
       <div class="lg-nav-actions d-flex align-items-center gap-2 order-lg-3">
+        <button
+          type="button"
+          class="btn btn-outline-soft lg-theme-toggle"
+          data-theme-toggle
+          aria-label="Переключить тему"
+          title="Переключить тему"
+          aria-pressed="false"
+        >
+          <i class="bi bi-moon-stars" data-theme-icon="dark" aria-hidden="true"></i>
+          <i class="bi bi-sun d-none" data-theme-icon="light" aria-hidden="true"></i>
+        </button>
         <button
           type="button"
           class="btn btn-outline-soft lg-search-trigger"
@@ -42,7 +54,7 @@
           {% for item in navItems %}
           <li class="nav-item">
             <a
-              class="nav-link px-lg-2{% if page.url == item.url %} active{% endif %}"
+              class="nav-link{% if page.url == item.url %} active{% endif %}"
               href="{{ item.url }}"
               {% if page.url == item.url %}aria-current="page"{% endif %}
             >{{ item.label }}</a>
@@ -54,7 +66,7 @@
   </nav>
 </header>
 
-<div class="modal fade lg-search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchModalTitle" aria-hidden="true">
+<div class="modal fade lg-search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchModalTitle">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header border-0 pb-2">

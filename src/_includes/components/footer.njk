@@ -7,12 +7,13 @@
   { url: "/contacts/", label: "Контакты" }
 ] %}
 
-<footer class="lg-footer" role="contentinfo">
+<footer class="lg-footer">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-4">
-        <a class="lg-brand mb-3" href="/">
-          <img class="lg-brand-logo" src="/assets/img/logo.svg" alt="Ладограф" width="216" height="44" loading="lazy">
+        <a class="lg-brand mb-3" href="/" aria-label="Ладограф — на главную">
+          {% set logoId = "footerLogoTitle" %}
+          {% include "components/logo.njk" %}
         </a>
         <p class="mt-3 mb-3">{{ site.description }}</p>
         <p class="small mb-0">
@@ -36,7 +37,7 @@
         <h2 class="lg-footer-title">Открытый код</h2>
         <ul class="lg-footer-links list-unstyled">
           <li><a href="{{ site.github.core }}" target="_blank" rel="noopener noreferrer">Ядро platform-core</a></li>
-          <li><a href="{{ site.github.skills }}" target="_blank" rel="noopener noreferrer">Профессиональные навыки</a></li>
+          <li><a href="{{ site.github.org }}" target="_blank" rel="noopener noreferrer">GitHub организации</a></li>
           <li><a href="{{ site.github.providersDocs }}" target="_blank" rel="noopener noreferrer">Документация провайдеров</a></li>
           <li><a href="{{ site.github.website }}" target="_blank" rel="noopener noreferrer">Исходники сайта</a></li>
         </ul>

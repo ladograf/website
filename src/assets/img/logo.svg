@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 40" width="176" height="40" role="img" aria-labelledby="lgLogoTitle">
   <title id="lgLogoTitle">Ладограф</title>
-  <!-- Знак-граф -->
-  <rect x="0" y="0" width="40" height="40" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
-  <path d="M10.5 30 L18.5 10.5 L21.5 10.5 L29.5 30" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="14.2" y1="22.5" x2="25.8" y2="22.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="10.5" cy="30" r="2.6" fill="#F8FAFC"/>
-  <circle cx="29.5" cy="30" r="2.6" fill="#F8FAFC"/>
-  <circle cx="20" cy="10.5" r="3.2" fill="#1D4ED8" stroke="#38BDF8" stroke-width="1.5"/>
-  <!-- Чистое название без подзаголовка; currentColor наследует цвет темы -->
+  <defs>
+    <linearGradient id="lgMarkGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <!-- Знак: градиентная плашка с буквой «Л» -->
+  <rect x="0" y="0" width="40" height="40" rx="10" fill="url(#lgMarkGrad)"/>
+  <text x="20" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Pochaevsk, Triodion, Georgia, 'Times New Roman', serif" font-size="25" font-weight="400">Л</text>
+  <!-- Название; currentColor наследует цвет темы -->
   <text x="51" y="29" fill="currentColor" font-family="Pochaevsk, Triodion, Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="0.01em">Ладограф</text>
 </svg>

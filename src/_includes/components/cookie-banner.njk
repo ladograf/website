@@ -1,0 +1,30 @@
+{# cookie-banner.njk — информационное уведомление о локальном хранилище.
+   Показывается один раз; факт показа хранится год в localStorage
+   (см. /assets/js/cookie-consent.js). Ссылка на политику — относительная /privacy/.
+   Сторонних счётчиков и рекламных сервисов на сайте нет, cookie не устанавливаются. #}
+<section class="lg-cookie-banner"
+         id="cookie-banner"
+         aria-labelledby="cookie-banner-title"
+         hidden>
+  <div class="container">
+    <div class="lg-cookie-banner__inner">
+      <div class="lg-cookie-banner__text">
+        <p class="lg-cookie-banner__title" id="cookie-banner-title">
+          <i class="bi bi-cookie" aria-hidden="true"></i>
+          <span>О файлах cookie и локальном хранилище</span>
+        </p>
+        <p class="lg-cookie-banner__desc">
+          Сайт использует локальное хранилище браузера (localStorage), чтобы сохранять выбранную тему
+          оформления и факт показа этого уведомления. Файлы cookie не устанавливаются, данные не передаются
+          третьим лицам и не используются для рекламы или аналитики.
+        </p>
+        <p class="lg-cookie-banner__link">
+          Подробнее — в <a href="/privacy/">Политике конфиденциальности</a>.
+        </p>
+      </div>
+      <div class="lg-cookie-banner__actions">
+        <button type="button" class="btn btn-brand lg-cookie-banner__btn" data-cookie-ack>Понятно</button>
+      </div>
+    </div>
+  </div>
+</section>

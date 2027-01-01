@@ -378,6 +378,60 @@
   margin-block: 1.25rem;
 }
 
+.lg-prose .lg-policy-edition {
+  margin: 0 0 1.5rem;
+  color: var(--lg-text-subtle);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+.lg-prose .lg-policy-table-wrap {
+  margin: 1.25rem 0 1.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-md);
+}
+
+.lg-prose .lg-policy-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.lg-prose .lg-policy-table th,
+.lg-prose .lg-policy-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--lg-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lg-prose .lg-policy-table tr:last-child th,
+.lg-prose .lg-policy-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.lg-prose .lg-policy-table th {
+  width: 32%;
+  background: var(--lg-surface-muted);
+  color: var(--lg-text);
+  font-weight: 600;
+}
+
+.lg-prose .lg-policy-table td {
+  color: var(--lg-text-muted);
+}
+
+.lg-prose .lg-policy-table td ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.lg-prose .lg-policy-table td li + li {
+  margin-top: 0.3rem;
+}
+
 /* FAQ-аккордеон */
 .lg-faq .accordion-item {
   margin-bottom: 0.75rem;

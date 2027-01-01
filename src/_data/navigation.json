@@ -1,0 +1,65 @@
+{
+  "main": [
+    {
+      "label": "Главная",
+      "url": "/",
+      "icon": "house",
+      "sections": [
+        { "label": "Возможности платформы", "url": "/#capabilities" },
+        { "label": "Как это работает", "url": "/#how-it-works" },
+        { "label": "Дорожная карта", "url": "/#roadmap" },
+        { "label": "Открытый код", "url": "/#open-source" },
+        { "label": "Частые вопросы", "url": "/#faq" }
+      ]
+    },
+    {
+      "label": "Возможности",
+      "url": "/features/",
+      "icon": "grid-1x2",
+      "sections": [
+        { "label": "Что доступно уже сейчас", "url": "/features/#available" },
+        { "label": "Что появится в следующих версиях", "url": "/features/#upcoming" }
+      ]
+    },
+    {
+      "label": "Безопасность",
+      "url": "/security/",
+      "icon": "shield-check",
+      "sections": [
+        { "label": "Санитайзер персональных данных", "url": "/security/#masked" },
+        { "label": "Пять шагов безопасного пайплайна", "url": "/security/#pipeline-security" },
+        { "label": "Журнал без ПДн и текста документов", "url": "/security/#audit" },
+        { "label": "152-ФЗ: возможности и границы", "url": "/security/#law" }
+      ]
+    },
+    {
+      "label": "Дорожная карта",
+      "url": "/roadmap/",
+      "icon": "signpost-split",
+      "sections": [
+        { "label": "Этапы развития", "url": "/roadmap/#stages" },
+        { "label": "Неизменные принципы", "url": "/roadmap/#principles" }
+      ]
+    },
+    {
+      "label": "Документация",
+      "url": "/docs/",
+      "icon": "book",
+      "sections": [
+        { "label": "Требования к рабочему месту", "url": "/docs/#requirements" },
+        { "label": "Быстрый старт", "url": "/docs/#quickstart" },
+        { "label": "Что находится внутри ядра", "url": "/docs/#structure" },
+        { "label": "Как устроен этот сайт", "url": "/docs/#site-dev" }
+      ]
+    },
+    {
+      "label": "Контакты",
+      "url": "/contacts/",
+      "icon": "chat-dots",
+      "sections": [
+        { "label": "Официальные площадки", "url": "/contacts/#channels" },
+        { "label": "Официальные домены", "url": "/contacts/#official-domains" }
+      ]
+    }
+  ]
+}

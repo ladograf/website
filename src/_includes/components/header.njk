@@ -1,69 +1,81 @@
-{% set navItems = [
-  { url: "/", label: "Главная" },
-  { url: "/features/", label: "Возможности" },
-  { url: "/security/", label: "Безопасность" },
-  { url: "/roadmap/", label: "Дорожная карта" },
-  { url: "/docs/", label: "Документация" },
-  { url: "/contacts/", label: "Контакты" }
-] %}
+<header class="lg-navbar sticky-top" data-site-header>
+  <div class="container lg-header__inner">
+    <a class="lg-brand lg-header__brand" href="/" aria-label="Ладограф — на главную">
+      {% set logoId = "headerLogoTitle" %}
+      {% include "components/logo.njk" %}
+    </a>
 
-<header class="lg-navbar sticky-top">
-  <nav class="navbar navbar-expand-lg py-2" aria-label="Основная навигация">
-    <div class="container flex-wrap flex-lg-nowrap">
-      <a class="navbar-brand lg-brand p-0 m-0 me-auto me-lg-3" href="/" aria-label="Ладограф — на главную">
-        {% set logoId = "headerLogoTitle" %}
-        {% include "components/logo.njk" %}
-      </a>
-
-      <div class="lg-nav-actions d-flex align-items-center gap-2 order-lg-3">
-        <button
-          type="button"
-          class="btn btn-outline-soft lg-theme-toggle"
-          data-theme-toggle
-          aria-label="Переключить тему"
-          title="Переключить тему"
-          aria-pressed="false"
-        >
-          <i class="bi bi-moon-stars" data-theme-icon="dark" aria-hidden="true"></i>
-          <i class="bi bi-sun d-none" data-theme-icon="light" aria-hidden="true"></i>
-        </button>
-        <button
-          type="button"
-          class="btn btn-outline-soft lg-search-trigger"
-          data-open-search
-          aria-label="Открыть поиск по сайту"
-        >
-          <i class="bi bi-search" aria-hidden="true"></i>
-          <span class="d-none d-sm-inline ms-1">Поиск</span>
-        </button>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#primaryNav"
-          aria-controls="primaryNav"
-          aria-expanded="false"
-          aria-label="Открыть меню навигации"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      </div>
-
-      <div class="collapse navbar-collapse lg-nav-collapse order-lg-2" id="primaryNav">
-        <ul class="navbar-nav mx-lg-auto align-items-lg-center gap-lg-1 my-3 my-lg-0">
-          {% for item in navItems %}
-          <li class="nav-item">
+    <nav class="lg-main-nav" aria-label="Основная навигация">
+      <ul class="lg-main-nav__list">
+        {% for item in navigation.main %}
+        {% set isActive = page.url == item.url %}
+        <li class="lg-main-nav__item{% if isActive %} is-active{% endif %}{% if item.sections %} has-submenu{% endif %}">
+          <div class="lg-main-nav__row">
             <a
-              class="nav-link{% if page.url == item.url %} active{% endif %}"
+              class="lg-main-nav__link"
               href="{{ item.url }}"
-              {% if page.url == item.url %}aria-current="page"{% endif %}
+              {% if isActive %}aria-current="page"{% endif %}
             >{{ item.label }}</a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
+            {% if item.sections %}
+            <button
+              class="lg-main-nav__toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="navSub-{{ loop.index }}"
+              aria-label="Подразделы: {{ item.label }}"
+            >
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            {% endif %}
+          </div>
+          {% if item.sections %}
+          <ul class="lg-main-nav__submenu" id="navSub-{{ loop.index }}">
+            {% for section in item.sections %}
+            <li>
+              <a class="lg-main-nav__sublink" href="{{ section.url }}">{{ section.label }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="lg-nav-actions">
+      <button
+        type="button"
+        class="btn btn-outline-soft lg-theme-toggle"
+        data-theme-toggle
+        aria-label="Переключить тему"
+        title="Переключить тему"
+        aria-pressed="false"
+      >
+        <i class="bi bi-moon-stars" data-theme-icon="dark" aria-hidden="true"></i>
+        <i class="bi bi-sun d-none" data-theme-icon="light" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-soft lg-search-trigger"
+        data-open-search
+        aria-label="Открыть поиск по сайту"
+      >
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <span class="d-none d-sm-inline ms-1">Поиск</span>
+      </button>
+      <button
+        class="btn btn-outline-soft lg-burger"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileNav"
+        aria-controls="mobileNav"
+        aria-expanded="false"
+        aria-label="Открыть меню навигации"
+      >
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
     </div>
-  </nav>
+  </div>
 </header>
 
 <div class="modal fade lg-search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchModalTitle">
@@ -99,3 +111,5 @@
     </div>
   </div>
 </div>
+
+{% include "components/offcanvas.njk" %}

@@ -1,0 +1,82 @@
+{# offcanvas.njk — выезжающее меню для планшетов и мобильных (< 1200px). #}
+<div class="offcanvas offcanvas-end lg-mobile-nav" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+  <div class="offcanvas-header lg-mobile-nav__header">
+    <a class="lg-brand lg-mobile-nav__brand" href="/" aria-label="Ладограф — на главную" data-drawer-close>
+      {% set logoId = "mobileNavLogoTitle" %}
+      {% include "components/logo.njk" %}
+    </a>
+    <button type="button" class="btn btn-outline-soft lg-mobile-nav__close" data-bs-dismiss="offcanvas" aria-label="Закрыть меню">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="offcanvas-body lg-mobile-nav__body">
+    <p class="lg-mobile-nav__label" id="mobileNavLabel">Разделы сайта</p>
+
+    <nav aria-label="Мобильная навигация">
+      <ul class="lg-mobile-nav__list">
+        {% for item in navigation.main %}
+        {% set isActive = page.url == item.url %}
+        <li class="lg-mobile-nav__item{% if isActive %} is-active{% endif %}{% if item.sections %} has-submenu{% endif %}">
+          <div class="lg-mobile-nav__row">
+            <a
+              class="lg-mobile-nav__link"
+              href="{{ item.url }}"
+              {% if isActive %}aria-current="page"{% endif %}
+              data-drawer-close
+            >
+              <span class="lg-mobile-nav__icon"><i class="bi bi-{{ item.icon }}" aria-hidden="true"></i></span>
+              <span>{{ item.label }}</span>
+            </a>
+            {% if item.sections %}
+            <button
+              class="lg-mobile-nav__toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobileSub-{{ loop.index }}"
+              aria-label="Подразделы: {{ item.label }}"
+              data-drawer-toggle
+            >
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            {% endif %}
+          </div>
+          {% if item.sections %}
+          <ul class="lg-mobile-nav__sub" id="mobileSub-{{ loop.index }}" hidden>
+            {% for section in item.sections %}
+            <li><a href="{{ section.url }}" data-drawer-close>{{ section.label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="lg-mobile-nav__quick">
+      <button
+        type="button"
+        class="btn btn-outline-soft lg-mobile-nav__quick-btn"
+        data-drawer-search
+      >
+        <i class="bi bi-search me-1" aria-hidden="true"></i> Поиск
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-soft lg-theme-toggle"
+        data-theme-toggle
+        aria-label="Переключить тему"
+        title="Переключить тему"
+        aria-pressed="false"
+      >
+        <i class="bi bi-moon-stars" data-theme-icon="dark" aria-hidden="true"></i>
+        <i class="bi bi-sun d-none" data-theme-icon="light" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="lg-mobile-nav__footer">
+      <a class="lg-mobile-nav__footer-link" href="/privacy/" data-drawer-close>Политика конфиденциальности</a>
+      <p class="lg-mobile-nav__footer-note mb-0">© <span data-current-year>2026</span> Ладограф</p>
+    </div>
+  </div>
+</div>
